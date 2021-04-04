@@ -9,3 +9,5 @@ Web API -> is an API over the web which can be accessed using HTTP protocol.
 
 ASP.NET Web API -> framework for building `HTTP based services` that can be accessed in different applications on different platforms.
 
+Note that the Http: Url was limited to 2000 character 
+
