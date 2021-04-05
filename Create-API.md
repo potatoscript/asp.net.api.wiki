@@ -29,7 +29,7 @@ namespace DBApi.Models
 }
 ```
 
-2. ValuesController.cs
+3. ValuesController.cs
 ```c#
 using System;
 using System.Collections.Generic;
@@ -67,7 +67,7 @@ namespace DBApi.Controllers
 }
 ```
 
-3. Create a new controller called `ProjectController.cs`
+4. Create a new controller called `ProjectController.cs`
 ```c#
 using DBApi.Models;
 using System;
