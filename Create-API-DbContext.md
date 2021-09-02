@@ -1,5 +1,19 @@
-1. Install packages `Microsoft.EntityFrameworkCore.Tools(5.0.9)` and `Npgsql.EntityFrameworkCorePostgreSQL`
-2. Adding a Entity Model Class<br>
+### Home
+
+|||
+|---|---|
+| ■ [Basic](#Basic)||
+| ■ [1. Install packages](#Install-packages)||
+| ■ [2. Adding a Entity Model Class](#Adding-a-Entity-Model-Class)||
+| ■ [3. Adding Your EF Core DB Context](#Adding-Your-EF-Core-DB-Context)||
+| ■ [4. Configure the appsettings.json](#Configure-appsettings.json)||
+
+[home](#Home)
+### Install-packages
+- Install packages `Microsoft.EntityFrameworkCore.Tools(5.0.9)` and `Npgsql.EntityFrameworkCorePostgreSQL`
+
+[home](#Home)
+### Adding-a-Entity-Model-Class
 - Create a folder called `Model` and a model class
 - Entity Framework uses EDM (Entity Data Model) for all database-related operatioons
 ```c#
@@ -14,7 +28,9 @@ public class Food
         public double price { get; set; }
     }
 ```
-3. Adding Your EF Core DB Context
+
+[home](#Home)
+### Adding-Your-EF-Core-DB-Context
 - let the model communicate with the database table
 - The most important EF class. It is a bridge between your Entity classes model and the database tables
 ```c#
@@ -53,6 +69,8 @@ public class Food
     }
 ```
 
+[home](#Home)
+### Configure-appsettings.json
 4. configure the appsettings.json file to add the database connection string in our<br> 
 Entity Db Context file
 ```json
@@ -60,6 +78,8 @@ Entity Db Context file
     "DbContextConnection": "Server=localhost;Port=5432;Database=potato;UserId=potato;Password=potato"
   }
 ```
+
+[home](#Home)
 5. Go to the Startup.cs and assign the property of ConnectionString and add a services to use it
 ```c#
 public class Startup
@@ -84,6 +104,7 @@ public class Startup
 }
 ```
 
+[home](#Home)
 6. Adding Migration
 - EF Core Migrations provides a way to incrementally update the database schema to keep in sync with the<br>
   application's data model while preserving existing data in the database.
@@ -94,6 +115,8 @@ PM> Add-Migration NameOftheMigration
 ```
 PM> Update-Database
 ```
+
+[home](#Home)
 7. Adding Web API Controller
 ```c#
 [ApiController]
@@ -150,6 +173,8 @@ PM> Update-Database
 
     }
 ```
+
+[home](#Home)
 8. Adding ModelView because we don't want to pass the id to the service<br>
 - create a new folder named `ViewModel`
 - copy paste the Food Model into the FoodVM class without the Id property.
@@ -161,6 +186,8 @@ public class FoodVM
         public string price { get; set; }
 }
 ```
+
+[home](#Home)
 9. Adding a services
 ```c#
 public class FoodService
