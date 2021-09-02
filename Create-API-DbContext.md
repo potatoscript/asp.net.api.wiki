@@ -7,6 +7,8 @@
 | ■ [2. Adding a Entity Model Class](#Adding-a-Entity-Model-Class)||
 | ■ [3. Adding Your EF Core DB Context](#Adding-Your-EF-Core-DB-Context)||
 | ■ [4. Configure the appsettings.json](#Configure-appsettings.json)||
+| ■ [10. HttpClient GetAsync()](#HttpClient-GetAsync)|Read data from database|
+| ■ [11. HttpClient PostAsync()](#HttpClient-PostAsync)|Insert data into database|
 
 [home](#Home)
 ### Install-packages
@@ -239,6 +241,112 @@ public class FoodService
         }
 }
 ```
+
+[home](#Home)
+### HttpClient-GetAsync
+-Create CostAPI.cs Helper
+```c#
+using System.Net.Http;
+namespace CostNag.Helper
+{
+    public class CostAPI
+    {
+        public HttpClient Initial()
+        {
+            var Client = new HttpClient();
+            Client.BaseAddress = new Uri("http://localhost:58810");
+            return Client;
+        }
+    }
+}
+```
+-Create a Model
+```c#
+    public class Cost
+    {
+        public int CostId { get; set; }
+
+        [Column(TypeName = "character varying(5)")]
+        public string plant { get; set; }
+
+        [Column(TypeName = "character varying(20)")]
+        public string item_spec { get; set; }
+```
+-Create a Controller and use HttpClient 
+```c#
+CostAPI _api = new CostAPI();
+public async Task<IActionResult> Index()
+{
+   List<Cost> cost = new List<Cost>();
+   HttpClient client = _api.Initial();
+   //the await operator suspends evaluation of the enclosing async method 
+   //until the asynchronous operation represented by its operand completes
+   HttpResponseMessage res = await client.GetAsync("api/data/get-all-costs");
+   if (res.IsSuccessStatusCode)
+   {
+     var result = res.Content.ReadAsStringAsync().Result;
+     cost = JsonConvert.DeserializeObject<List<Cost>>(result);
+   }
+   return View(cost);
+}         
+```
+-Create View
+```cshtml
+@model IEnumerable<CostNag.Models.Cost>
+<table>
+    @foreach (var o in Model)
+    {
+        <tr>
+            <td>@o.item_spec</td>
+        </tr>
+    }
+</table>
+```
+
+[home](#Home)
+### HttpClient-PostAsync
+-Create Save Action in the Controller
+```c#
+using Newtonsoft.Json; //you need to install the NewTonsoft.Json package
+public async Task<ActionResult<Cost>> Save(Cost model) //the model were the name item within the <form> in the view 
+{
+            HttpClient client = _api.Initial();
+
+            var content = new StringContent(JsonConvert.SerializeObject(model),Encoding.UTF8, "application/json");
+
+            HttpResponseMessage res = await client.PostAsync("api/data/add-cost", content).ConfigureAwait(false);
+            res.EnsureSuccessStatusCode();
+            if (res.IsSuccessStatusCode)
+            {
+
+                var result = res.Content.ReadAsStringAsync().Result;
+
+                return Json(new
+                {
+                    isValid = true
+                });
+
+            }
+            return Json(new
+            {
+                isValid = false
+            });
+}
+```
+-Create the View 
+```cshtml
+@model IEnumerable<CostNag.Models.Cost>
+
+<form method="post" asp-action="Save" onsubmit="return jQueryAjaxPost(this);">
+    <input type="submit" class="btn btn-info w-180" value="Save" />
+    <input type="text" class="directInput" name="plant" id="plant" value="@ViewBag.plant" />
+    <input type="text" class="directInput" name="item_spec" id="item_spec" value="@ViewBag.plant" />
+    <input type="text" class="directInput" name="issue_date" id="issue_date" value="@ViewBag.plant" />
+</form>
+```
+
+
+
 
 
 
