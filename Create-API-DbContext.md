@@ -156,15 +156,14 @@ PM> Update-Database
             return Ok();
         }
 
-        [HttpPut("update-cost-by-id/{id}")]
-        public IActionResult UpdateCostById(int id, [FromBody]CostVM cost)
+        [HttpPost("update-cost-by-id/{id}")]
+        public IActionResult UpdateCostById(int id, CostVM cost)
         {
             var updateCost = _costService.UpdateCostById(id, cost);
-
             return Ok(updateCost);
         }
 
-        [HttpDelete("delete-cost-by-id/{id}")]
+        [HttpPost("delete-cost-by-id/{id}")]
         public IActionResult DeleteCostById(int id)
         {
             _costService.DeleteCostById(id);
@@ -301,6 +300,50 @@ public async Task<IActionResult> Index()
         </tr>
     }
 </table>
+```
+-Read Data
+```c#
+public async Task<IActionResult> Read(int id)
+{
+            ViewBag.CostId = id;
+
+            ListModel list = new ListModel();
+            ViewData["plant"] = list.plant;
+            ViewData["item_spec"] = list.item_spec;
+            List<Cost> cost = new List<Cost>();
+            HttpClient client = _api.Initial();
+            HttpResponseMessage res = await client.GetAsync("api/data/get-all-costs");
+            if (res.IsSuccessStatusCode)
+            {
+                var result = res.Content.ReadAsStringAsync().Result;
+                cost = JsonConvert.DeserializeObject<List<Cost>>(result);
+                foreach (var o in cost)
+                {
+                    list.partscode.Add(new ListModel
+                    {
+                        code = o.parts_code,
+                        id = o.CostId.ToString()
+                    });
+                }
+            }
+            List<ListModel> model = list.partscode.ToList();
+            ViewData["partscode"] = model;
+
+            Cost costdata = new Cost();
+            HttpClient clientdata = _api.Initial();
+            var action = "api/data/get-cost-by-id/"+id;
+            HttpResponseMessage resdata = await clientdata.GetAsync(action).ConfigureAwait(false);
+            resdata.EnsureSuccessStatusCode();
+            if (resdata.IsSuccessStatusCode)
+            {
+                var resultdata = resdata.Content.ReadAsStringAsync().Result;
+                costdata = JsonConvert.DeserializeObject<Cost>(resultdata);
+                ViewBag.customer = costdata.customer;
+                ViewBag.parts_code = costdata.parts_code;
+            }
+            dynamic mymodel = new ExpandoObject();
+            return View("Index",mymodel); 
+}
 ```
 
 [home](#Home)
