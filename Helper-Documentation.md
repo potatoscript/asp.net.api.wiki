@@ -10,3 +10,15 @@
 4. When you run the application navigate to the `https://localhost:44391/Help`
    you will saw your API documentation was done automatically by the system.
      
+```c#
+public class CostAPI
+    {
+        public HttpClient Initial()
+        {
+            var Client = new HttpClient();
+            //Client.BaseAddress = new Uri("http://localhost:58810");//for my pc
+            Client.BaseAddress = new Uri("http://localhost/costnagapi/");//for nab server
+            return Client;
+        }
+    }
+```
