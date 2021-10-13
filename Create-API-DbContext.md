@@ -9,6 +9,7 @@
 | ■ [4. Configure the appsettings.json](#Configure-appsettings.json)||
 | ■ [10. HttpClient GetAsync()](#HttpClient-GetAsync)|Read data from database|
 | ■ [11. HttpClient PostAsync()](#HttpClient-PostAsync)|Insert data into database|
+| ■ [12. Select Distinct OrderBy](#Select-Distinct-OrderBy)|_context|
 
 [home](#Home)
 ### Install-packages
@@ -389,6 +390,22 @@ public async Task<ActionResult<Cost>> Save(Cost model) //the model were the name
 ```
 
 
+[home](#Home)
+### Select-Distinct-OrderBy
+```c#
+public List<string> GetProcessNameByOD(double od)
+{
+   var _data = _context.ProcessesMaster
+                .Where(n => n.od_min <= od && n.od_max >= od)
+                .Select(d => d.process_name)
+                .Distinct()
+                .OrderBy(d => d)
+                .ToList();
+
+   return _data;
+
+}
+```
 
 
 
