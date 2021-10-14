@@ -406,9 +406,16 @@ public List<string> GetProcessNameByOD(double od)
 
 }
 ```
+- Multiple in orderby
+```c#
+   var _data = _context.ProcessesMaster
+                .OrderBy(d => d.process_type)
+                .ThenBy(d2 => d2.process_name)
+                .ToList();
+```
 ```c#
 public List<ProcessMasterVM> GetProcessNameByOD(double od)
-        {
+{
             var _data = _context.ProcessesMaster
                 .Where(n => n.od_min <= od && n.od_max >= od)
                 .Select(d => new { d.process_name, d.process_type })
@@ -419,16 +426,13 @@ public List<ProcessMasterVM> GetProcessNameByOD(double od)
             List<ProcessMasterVM> list = new List<ProcessMasterVM>();
             foreach (var i in _data)
             {
-                
                 list.Add(new ProcessMasterVM { 
                     process_name = i.process_name,
                     process_type = i.process_type
                 });
             }
-
             return list;
-
-        }
+}
 ```
 
 
