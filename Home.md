@@ -9,13 +9,25 @@
 ■ Enable CORS in ASP.NET Core API Application
  - Startup.cs add the below code in Configure method
 ```c#
-app.UseCors(options => options.AllowAnyOrigin());
+ app.UseCors(builder =>
+ {
+    builder
+   .AllowAnyOrigin()
+   .AllowAnyMethod()
+   .AllowAnyHeader();
+ });
 ```
   - ConfigureServices method add
 ```c#
-services.AddCors(c =>
+services.AddCors(options =>
 {
-  c.AddPolicy("AllowOrigin", options => options.AllowAnyOrigin());
+   options.AddDefaultPolicy(
+    builder =>
+    {
+       builder.WithOrigins("https://localhost:44375", "http://localhost:8081")
+              .AllowAnyHeader()
+              .AllowAnyMethod();
+    });
 });
 ```
 The above code tells that the API's can be accessed from any origin globally
