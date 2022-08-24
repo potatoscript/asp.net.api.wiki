@@ -10,6 +10,7 @@
 | ■ [10. HttpClient GetAsync()](#HttpClient-GetAsync)|Read data from database|
 | ■ [11. HttpClient PostAsync()](#HttpClient-PostAsync)|Insert data into database|
 | ■ [12. Select Distinct OrderBy](#Select-Distinct-OrderBy)|_context|
+| ■ [13. Entity Framework Join Tables](#Join-Tables)|_context|
 
 [home](#Home)
 ### Install-packages
@@ -389,9 +390,8 @@ public async Task<ActionResult<Cost>> Save(Cost model) //the model were the name
 </form>
 ```
 
-
-[home](#Home)
 ### Select-Distinct-OrderBy
+[home](#Home)
 ```c#
 public List<string> GetProcessNameByOD(double od)
 {
@@ -435,7 +435,32 @@ public List<ProcessMasterVM> GetProcessNameByOD(double od)
 }
 ```
 
-
+### Join Tables
+[home](#Home)
+```c#
+var entryPoint = dbContext.tbl_EntryPoint
+   .Join(dbContext.tbl_Entry, 
+           c=> c.EID, 
+           cm=> cm.EID, 
+          (c, cm) => new { 
+               UID = cm.OwnerUID, 
+               TID = cm.TID, 
+               EID = c.EID, 
+       }).Where(a => a.UID == user.UID).Take(10);
+```
+```c#
+var entryPoint = (
+    from ep in dbContext.tbl_EntryPoint 
+    join e in dbContext.tbl_Entry on ep.EID equals eEID
+    join t in dbContext.tbl_Title on e.TID equals t.TID
+    where e.OwnerID == user.UID
+    select new {
+       UID = e.OwnerID,
+       TID = e.TID,
+       Title = t.Title,
+       EID = e.EID
+    }).Take(10)
+```
 
 
 
