@@ -5,3 +5,17 @@
 | [Create API Backup](https://github.com/potatoscript/asp.net.api/wiki/Create-API)|Keep for reference |
 | [Create API DbContext](https://github.com/potatoscript/asp.net.api/wiki/Create-API-DbContext)| |
 | [Helper Documentation](https://github.com/potatoscript/asp.net.api/wiki/Helper-Documentation)| Turn on the Helper Documentation|
+
+■ Enable CORS in ASP.NET Core API Application
+ - Startup.cs add the below code in Configure method
+```c#
+app.UseCors(options => options.AllowAnyOrigin());
+```
+  - ConfigureServices method add
+```c#
+services.AddCors(c =>
+{
+  c.AddPolicy("AllowOrigin", options => options.AllowAnyOrigin());
+});
+```
+The above code tells that the API's can be accessed from any origin globally
