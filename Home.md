@@ -6,6 +6,7 @@
 | [Create API DbContext](https://github.com/potatoscript/asp.net.api/wiki/Create-API-DbContext)| |
 | [Helper Documentation](https://github.com/potatoscript/asp.net.api/wiki/Helper-Documentation)| Turn on the Helper Documentation|
 | [Connect to Database SqlBuilder](https://github.com/potatoscript/asp.net.api/wiki/Controller-Service)| Controller <-> Service with Entity |
+| [Passing Array Parameter](https://github.com/potatoscript/asp.net.api/wiki/Array-Parameter)| |
 
 ■ Enable CORS in ASP.NET Core API Application
  - Startup.cs add the below code in Configure method
